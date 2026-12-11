@@ -133,13 +133,6 @@ kbd {
   padding: 6px 2px;
 }
 
-.note {
-  text-align: center;
-  font-size: 10px;
-  color: #765582;
-  margin: 5px 0 0;
-}
-
 @media (max-width: 380px) {
   body, .game {
     padding: 4px;
@@ -242,10 +235,6 @@ kbd {
 
     </aside>
   </div>
-
-  <p class="note" id="notice" aria-live="polite">
-    ☁️ 1,800점부터 낙하 속도 고정 · 맨 윗줄에 쌓이면 게임 오버
-  </p>
 
 </div>
 
@@ -491,13 +480,10 @@ function resizeGame() {
 
   const boardTop = canvas.getBoundingClientRect().top;
 
-  const noteHeight =
-    document.getElementById("notice")
-    .getBoundingClientRect().height;
-
+  // 아래 안내 문구가 삭제되었으므로 별도 높이 필요 없음
   const availableHeight = Math.max(
     80,
-    window.innerHeight-boardTop-noteHeight-25
+    window.innerHeight-boardTop-25
   );
 
   const height = Math.max(
@@ -609,9 +595,6 @@ function startGame() {
 
   document.getElementById("pause").textContent =
     "⏸ 일시정지";
-
-  document.getElementById("notice").textContent =
-    "☁️ 1,800점부터 낙하 속도 고정";
 
   update();
   draw();
@@ -803,9 +786,6 @@ function riseBlocks() {
       }
     }
   }
-
-  document.getElementById("notice").textContent =
-    "🌸 방해 블록 "+count+"줄 상승!";
 
   update();
   draw();
