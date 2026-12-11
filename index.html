@@ -12,117 +12,111 @@
 
 body {
   margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(145deg,#dcf3ff,#fbeafa,#fff7df);
+  padding: 8px;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg,#def3ff,#f9eafa,#fff6e3);
   color: #345474;
 }
 
 .game {
-  max-width: 760px;
+  width: 100%;
+  max-width: 1200px;
   margin: auto;
-  padding: 12px;
-  border-radius: 22px;
+  padding: 8px;
+  border-radius: 16px;
   background: rgba(255,255,255,.35);
 }
 
-h1 {
-  text-align: center;
-  color: #5279ad;
-  font-size: 26px;
-}
-
-.settings {
+.top {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 9px;
-  padding: 10px;
-  border-radius: 13px;
-  background: rgba(255,255,255,.8);
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
 }
 
-select {
-  flex: 1;
-  min-width: 0;
-  padding: 9px;
-  border: 1px solid #a9cbe6;
-  border-radius: 9px;
+h1 {
+  font-size: clamp(15px,2.5vw,21px);
+  margin: 0;
+  color: #5279ad;
+}
+
+select, button {
+  font: inherit;
+  border: 1px solid #a4c4e4;
+  border-radius: 8px;
+  padding: 6px;
   background: white;
   color: #345474;
 }
 
 button {
-  padding: 10px 8px;
-  border: 2px solid white;
-  border-radius: 10px;
   background: #a6e9d2;
-  color: #235d54;
   font-weight: bold;
   cursor: pointer;
 }
 
 button:focus-visible, select:focus-visible {
-  outline: 3px solid #b45d93;
+  outline: 3px solid #b65b95;
 }
 
 .status {
   text-align: center;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: bold;
-  margin: 10px 0;
+  margin: 3px 0 5px;
+  min-height: 17px;
 }
 
 .layout {
   display: flex;
-  align-items: flex-start;
   justify-content: center;
-  gap: 9px;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
 }
 
 #board {
   display: block;
-  width: min(76%,400px);
-  height: auto;
-  aspect-ratio: 1/2;
-  border: 3px solid white;
-  border-radius: 14px;
-  box-shadow: 0 7px 20px #9abed655;
+  width: 200px;
+  height: 400px;
+  flex: none;
+  max-width: calc(100% - 89px);
+  border: 2px solid white;
+  border-radius: 9px;
+  box-shadow: 0 4px 14px #7fa5c744;
 }
 
 .sidebar {
-  flex: 1;
-  min-width: 95px;
-  max-width: 165px;
+  width: 82px;
+  flex: 0 0 82px;
   display: grid;
-  gap: 6px;
+  gap: 4px;
 }
 
-.card {
-  background: rgba(255,255,255,.85);
-  border-radius: 10px;
-  padding: 7px;
-  font-size: 11px;
+.card, .guide {
+  background: rgba(255,255,255,.87);
+  border-radius: 8px;
+  padding: 4px;
+  font-size: 10px;
 }
 
 .value {
-  font-size: 19px;
-  font-weight: bold;
-  color: #5279ad;
+  font-size: 15px;
+  font-weight: 850;
+  color: #4d75aa;
 }
 
 #next {
   display: block;
-  width: 70px;
+  width: 52px;
+  height: 52px;
   max-width: 100%;
-  height: auto;
 }
 
 .guide {
-  background: rgba(255,255,255,.85);
-  border-radius: 11px;
-  padding: 9px 7px;
-  font-size: 11px;
-  line-height: 1.9;
+  line-height: 1.55;
 }
 
 kbd {
@@ -130,112 +124,122 @@ kbd {
   background: #e4edff;
   border: 1px solid #b4c8e6;
   border-radius: 4px;
-  padding: 1px 4px;
+  padding: 0 3px;
+  font-family: inherit;
+}
+
+.sidebar button {
+  font-size: 10px;
+  padding: 6px 2px;
 }
 
 .note {
   text-align: center;
-  font-size: 12px;
-  color: #805c87;
-  margin-top: 10px;
+  font-size: 10px;
+  color: #765582;
+  margin: 5px 0 0;
 }
 
-@media(max-width:430px) {
-  body { padding: 7px; }
-  .game { padding: 7px; }
-  .layout { gap: 5px; }
-  #board { width: min(73%,400px); }
-  .sidebar { min-width: 82px; }
-  .card { padding: 5px; font-size: 10px; }
-  .value { font-size: 16px; }
-  .guide { padding: 6px 4px; font-size: 10px; }
-  .settings { flex-wrap: wrap; }
+@media(max-width:380px) {
+  body { padding: 4px; }
+  .game { padding: 4px; }
+  .layout { gap: 4px; }
+  .sidebar {
+    width: 74px;
+    flex-basis: 74px;
+  }
+  #board {
+    max-width: calc(100% - 78px);
+  }
+  .card, .guide {
+    font-size: 9px;
+    padding: 3px;
+  }
+  .value { font-size: 13px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="game">
+<div class="game" id="game">
 
-<h1>☁️ CLOUD TETRIS</h1>
+  <div class="top">
+    <h1>☁️ CLOUD TETRIS</h1>
 
-<div class="settings">
-  <label for="difficulty"><b>난이도</b></label>
+    <label for="difficulty">난이도</label>
+    <select id="difficulty">
+      <option value="1">☁️ 1 쉬움</option>
+      <option value="2">🌷 2 보통</option>
+      <option value="3">🌈 3 어려움</option>
+      <option value="4">⚡ 4 극한</option>
+    </select>
 
-  <select id="difficulty">
-    <option value="1">☁️ 1 쉬움</option>
-    <option value="2">🌷 2 보통</option>
-    <option value="3">🌈 3 어려움</option>
-    <option value="4">⚡ 4 극한</option>
-  </select>
+    <button id="start" type="button">▶ 시작</button>
+  </div>
 
-  <button id="start" type="button">▶ 시작</button>
-</div>
+  <p class="status" id="status" aria-live="polite">
+    난이도를 선택하고 시작하세요 ♡
+  </p>
 
-<p class="status" id="status" aria-live="polite">
-  난이도를 선택하고 시작하세요 ♡
-</p>
+  <div class="layout">
 
-<div class="layout">
+    <canvas
+      id="board"
+      width="400"
+      height="800"
+      aria-label="테트리스 게임판">
+    </canvas>
 
-  <canvas id="board" width="400" height="800"></canvas>
+    <aside class="sidebar">
 
-  <aside class="sidebar">
+      <div class="card">
+        ⭐ 점수
+        <div class="value" id="score">0</div>
+      </div>
 
-    <div class="card">
-      ⭐ 점수
-      <div class="value" id="score">0</div>
-    </div>
+      <div class="card">
+        🌈 레벨
+        <div class="value" id="level">1</div>
+      </div>
 
-    <div class="card">
-      🌈 레벨
-      <div class="value" id="level">1</div>
-    </div>
+      <div class="card">
+        ✨ 제거한 줄
+        <div class="value" id="lines">0</div>
+      </div>
 
-    <div class="card">
-      ✨ 제거한 줄
-      <div class="value" id="lines">0</div>
-    </div>
+      <div class="card">
+        ⏳ 방해 블록
+        <div class="value" id="countdown">없음</div>
+      </div>
 
-    <div class="card">
-      ⏳ 방해 블록
-      <div class="value" id="countdown">없음</div>
-    </div>
+      <div class="card">
+        🎁 다음 블록
+        <canvas id="next" width="80" height="80"></canvas>
+      </div>
 
-    <div class="card">
-      🎁 다음 블록
-      <canvas id="next" width="80" height="80"></canvas>
-    </div>
+      <button id="pause" type="button">⏸ 일시정지</button>
 
-    <div class="card">
-      ⚡ 낙하 속도
-      <div class="value" id="speed">기본</div>
-    </div>
+      <div class="guide">
+        <b>⌨️ 조작 방법</b>
+        <div><kbd>←</kbd><kbd>→</kbd> 이동</div>
+        <div><kbd>↑</kbd> 회전</div>
+        <div><kbd>↓</kbd> 빠르게</div>
+        <div><kbd>Space</kbd> 즉시</div>
+        <div><kbd>P</kbd> 정지</div>
+      </div>
 
-    <button id="pause" type="button">⏸ 일시정지</button>
+    </aside>
+  </div>
 
-    <div class="guide">
-      <strong>⌨️ 키보드 조작</strong>
-
-      <div><kbd>←</kbd> <kbd>→</kbd> 좌우 이동</div>
-      <div><kbd>↑</kbd> 회전</div>
-      <div><kbd>↓</kbd> 빠르게</div>
-      <div><kbd>Space</kbd> 즉시 내리기</div>
-      <div><kbd>P</kbd> 일시정지</div>
-    </div>
-
-  </aside>
-</div>
-
-<p class="note" id="notice" aria-live="polite">
-  ☁️ 1,800점부터 낙하 속도 고정 ·
-  맨 윗줄에 쌓이면 게임 오버
-</p>
+  <p class="note" id="notice" aria-live="polite">
+    ☁️ 1,800점부터 낙하 속도 고정 · 맨 윗줄에 쌓이면 게임 오버
+  </p>
 
 </div>
 
 <script>
+const game = document.getElementById("game");
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
@@ -280,7 +284,6 @@ let grid = emptyGrid();
 
 let active = null;
 let next = null;
-
 let hidden = false;
 
 let score = 0;
@@ -449,10 +452,9 @@ function draw() {
   }
 }
 
-// 1,800점에서 낙하 속도 고정
+// 1,800점부터 낙하 속도 고정
 function speedInterval() {
   const speedScore = Math.min(score,1800);
-
   const speedLevel = 1 + speedScore/500;
 
   return Math.max(
@@ -466,6 +468,36 @@ function riseInterval() {
   return Math.max(7000,18000-(level-1)*1000);
 }
 
+// 화면 크기에 맞춰 게임판 자동 조절
+function resizeGame() {
+  const top = canvas.getBoundingClientRect().top;
+
+  const noticeHeight =
+    document.getElementById("notice")
+    .getBoundingClientRect().height;
+
+  const availableHeight = Math.max(
+    100,
+    window.innerHeight-top-noticeHeight-18
+  );
+
+  const layout = document.querySelector(".layout");
+  const sidebar = document.querySelector(".sidebar");
+
+  const availableWidth = Math.max(
+    50,
+    layout.clientWidth-sidebar.offsetWidth-7
+  );
+
+  const height = Math.max(
+    80,
+    Math.min(availableHeight,availableWidth*2)
+  );
+
+  canvas.style.width = (height/2)+"px";
+  canvas.style.height = height+"px";
+}
+
 function update() {
   level = 1 + Math.floor(score/500);
 
@@ -474,9 +506,6 @@ function update() {
 
   document.getElementById("level").textContent = level;
   document.getElementById("lines").textContent = lines;
-
-  document.getElementById("speed").textContent =
-    score>=1800 ? "최대 고정" : "가속 중";
 
   document.getElementById("countdown").textContent =
     !settings[difficulty].rise
@@ -570,6 +599,7 @@ function startGame() {
 
   update();
   draw();
+  resizeGame();
 }
 
 function move(dx,dy) {
@@ -811,11 +841,9 @@ function gameLoop(time) {
   requestAnimationFrame(gameLoop);
 }
 
-// 버튼 이벤트
 document.getElementById("start").onclick = startGame;
 document.getElementById("pause").onclick = pauseGame;
 
-// 키보드 조작
 document.addEventListener("keydown",function(e) {
   if(!running) return;
 
@@ -845,6 +873,15 @@ document.addEventListener("keydown",function(e) {
   }
 });
 
+// 브라우저 창 크기 변경 시 자동 조절
+window.addEventListener("resize",resizeGame);
+
+if(typeof ResizeObserver !== "undefined") {
+  const observer = new ResizeObserver(resizeGame);
+  observer.observe(game);
+}
+
+resizeGame();
 draw();
 requestAnimationFrame(gameLoop);
 </script>
